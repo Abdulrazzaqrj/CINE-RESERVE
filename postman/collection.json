@@ -1,0 +1,163 @@
+{
+ "info": {
+  "name": "Movie Seat Reservation",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:8080"
+  }
+ ],
+ "item": [
+  {
+   "name": "List movies",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/movies",
+    "header": []
+   }
+  },
+  {
+   "name": "Available seats (200)",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/movies/1/seats?available=true",
+    "header": []
+   }
+  },
+  {
+   "name": "Reserve 4 seats (201)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"movieId\": 1,\n  \"name\": \"Rahul\",\n  \"email\": \"rahul@example.com\",\n  \"seats\": [\n    \"A1\",\n    \"A2\",\n    \"A3\",\n    \"A4\"\n  ],\n  \"requestKey\": \"demo-1\"\n}"
+    }
+   }
+  },
+  {
+   "name": "Duplicate submit (200, same booking)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"movieId\": 1,\n  \"name\": \"Rahul\",\n  \"email\": \"rahul@example.com\",\n  \"seats\": [\n    \"A1\",\n    \"A2\",\n    \"A3\",\n    \"A4\"\n  ],\n  \"requestKey\": \"demo-1\"\n}"
+    }
+   }
+  },
+  {
+   "name": "Seat already booked (409)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"movieId\": 1,\n  \"name\": \"Rahul\",\n  \"email\": \"rahul@example.com\",\n  \"seats\": [\n    \"A1\"\n  ],\n  \"requestKey\": \"demo-2\"\n}"
+    }
+   }
+  },
+  {
+   "name": "Seven seats (400)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"movieId\": 1,\n  \"name\": \"Rahul\",\n  \"email\": \"rahul@example.com\",\n  \"seats\": [\n    \"B1\",\n    \"B2\",\n    \"B3\",\n    \"B4\",\n    \"B5\",\n    \"C1\",\n    \"C2\"\n  ],\n  \"requestKey\": \"demo-3\"\n}"
+    }
+   }
+  },
+  {
+   "name": "Movie started (409)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"movieId\": 3,\n  \"name\": \"Rahul\",\n  \"email\": \"rahul@example.com\",\n  \"seats\": [\n    \"A1\"\n  ],\n  \"requestKey\": \"demo-4\"\n}"
+    }
+   }
+  },
+  {
+   "name": "Get booking (200)",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/bookings/BK1001",
+    "header": []
+   }
+  },
+  {
+   "name": "User bookings (200)",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/users/rahul@example.com/bookings",
+    "header": []
+   }
+  },
+  {
+   "name": "Cancel (200)",
+   "request": {
+    "method": "PATCH",
+    "url": "{{base}}/api/bookings/BK1001/cancel",
+    "header": []
+   }
+  },
+  {
+   "name": "Cancel again (409)",
+   "request": {
+    "method": "PATCH",
+    "url": "{{base}}/api/bookings/BK1001/cancel",
+    "header": []
+   }
+  },
+  {
+   "name": "Invalid ID (400)",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/bookings/abc",
+    "header": []
+   }
+  },
+  {
+   "name": "Unknown ID (404)",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/bookings/BK9999",
+    "header": []
+   }
+  }
+ ]
+}

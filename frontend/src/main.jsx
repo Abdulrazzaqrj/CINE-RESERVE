@@ -17,30 +17,42 @@ import './style.css'
 // API HELPER
 // ======================================
 
-async function api(url, options = {}) {
-  const res = await fetch('/api' + url, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options
-  })
 
-  const data = await res.json().catch(() => ({}))
+
+ // ======================================
+ // API HELPER
+ // ======================================
+
+const API_BASE_URL = 'https://cine-reserve-1.onrender.com';
+
+async function api(url, options = {}) {
+  const res = await fetch(`${API_BASE_URL}/api${url}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+
+  const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
     const message =
       data.detail ||
       data.message ||
       data.error ||
-      JSON.stringify(data, null, 2) ||
-      `Request failed with status ${res.status}`
+      (typeof data === 'string' ? data : '') ||
+      `Request failed with status ${res.status}`;
 
     throw Object.assign(new Error(message), {
       status: res.status,
       response: data
-    })
+    });
   }
 
-  return data
+  return data;
 }
+
 
 // ======================================
 // BOOKING ID HELPER

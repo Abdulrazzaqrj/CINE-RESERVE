@@ -11,6 +11,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
+@CrossOrigin(origins = {
+    "https://cine-reserve-xggr.vercel.app",
+    "http://localhost:5173"
+})
 @RequestMapping("/api")
 public class ApiController {
 
@@ -80,7 +84,6 @@ public class ApiController {
 
         } catch (DuplicateKeyException e) {
 
-            // Handle duplicate requests
             result = service.replay(r);
 
             if (result == null) {
